@@ -8,3 +8,8 @@ node_modules/
 npm-debug.log*
 test-results/
 playwright-report/
+
+# Git worktrees nested inside the clone: ours in .worktrees/, Claude Code's in
+# .claude/worktrees/. Each is a full second checkout.
+.worktrees/
+.claude/worktrees/
