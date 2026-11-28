@@ -16,7 +16,7 @@ This project is not affiliated with tldraw. It packages a small Vite, React, and
 ## Stack
 
 - Node.js 26 runtime.
-- pnpm 11 with lockfile supply-chain verification and explicit native build approvals.
+- pnpm (the version in `package.json` `packageManager`) with lockfile supply-chain verification and explicit native build approvals.
 - React 19 and Vite 8.
 - TypeScript 6 in strict mode.
 - Current stable tldraw SDK.
@@ -122,10 +122,12 @@ See [Production deployment](docs/production.md) for Nginx, Caddy, and Traefik no
 
 Back up the `/data` volume. It contains:
 
-- `/data/rooms`: room snapshots;
+- `/data/rooms`: one SQLite database per room (`<room>.db`), and the JSON snapshot of any room imported from an older image (`<room>.json.migrated`);
 - `/data/assets`: uploaded images and files.
 
-To restore, stop the container, restore `/data`, and start it again.
+Every change is written to its room's database as it arrives, so a copy taken while the container is stopped is complete. To copy a room while it runs, use SQLite's online backup (`sqlite3 <room>.db ".backup <copy>.db"`) instead of copying the file. To restore, stop the container, restore `/data`, and start it again.
+
+Images before the SQLite storage kept each room as `<room>.json`. The first time such a room opens, it is imported into `<room>.db` and the JSON file is renamed to `<room>.json.migrated`, never read again. Going back to an older image therefore shows those rooms as empty: rename the `.migrated` file back to get the room as it was at the import.
 
 ## Updates
 
@@ -169,4 +171,13 @@ pnpm typecheck
 pnpm test
 pnpm build
 docker build -t tldraw-docker:local .
+```
+
+The end-to-end tests drive the installed Chrome against a running container, started the way it is deployed (read-only, no capabilities). `E2E_CONTAINER` lets the restart test restart it; CI runs the same tests against the image it builds.
+
+```sh
+docker run -d --name tldraw-e2e -p 127.0.0.1:5858:5858 --init \
+  --read-only --tmpfs /tmp --cap-drop ALL tldraw-docker:local
+E2E_CONTAINER=tldraw-e2e pnpm test:e2e
+docker rm -f tldraw-e2e
 ```

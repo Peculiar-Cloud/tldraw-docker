@@ -23,7 +23,8 @@
     "prepare": "husky",
     "start": "node dist/server/index.js",
     "test": "vitest run --root .",
-    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json"
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json && tsc -p tsconfig.server.test.json"
   },
   "dependencies": {
     "@fastify/cors": "^11.3.1",
@@ -42,6 +43,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.5.15",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
