@@ -23,7 +23,7 @@
     "prepare": "husky",
     "start": "node dist/server/index.js",
     "test": "vitest run --root .",
-    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.server.json && tsc -p tsconfig.server.test.json"
   },
   "dependencies": {
     "@fastify/cors": "^11.3.1",
