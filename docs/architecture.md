@@ -30,7 +30,7 @@ Rooms use tldraw's `SQLiteSyncStorage` on Node's built-in `node:sqlite`, one dat
 - **A corrupt file stops the room, it is not replaced.** A legacy JSON snapshot that cannot be read closes the socket with 1011 and logs the error; only a missing file means a new room.
 - **Uploads are complete or absent.** An upload is written to a temporary file and linked into place, so a failed or oversized upload leaves nothing, and an existing asset is never replaced.
 
-The tests that hold these: `src/server/server.test.ts` (a real websocket handshake), `src/server/rooms.test.ts`, `src/server/storage.test.ts`. CI's container smoke test also requires a 101 websocket upgrade from the built image.
+The tests that hold these: `src/server/server.test.ts` (a real websocket handshake), `src/server/rooms.test.ts`, `src/server/storage.test.ts`. CI's container job also requires a 101 websocket upgrade from the built image, and runs `e2e/sync.e2e.ts` against it in Chrome: one connection while idle, two people seeing each other draw, and the drawing kept across a container restart.
 
 ## Non-Goals
 

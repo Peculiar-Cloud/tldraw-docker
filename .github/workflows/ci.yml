@@ -104,3 +104,36 @@ jobs:
             docker logs tldraw-docker-smoke
             exit 1
           fi
+
+      # Sync as a browser sees it, against the image just built and run as
+      # deployed: one connection while idle, two people seeing each other
+      # draw, and the drawing still there after a restart (e2e/sync.e2e.ts).
+      # Chrome is the runner's own (channel: chrome).
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26.5.0
+
+      - name: Setup pnpm
+        run: corepack enable && corepack install
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: End-to-end tests
+        env:
+          E2E_BASE_URL: http://127.0.0.1:5858
+          E2E_CONTAINER: tldraw-docker-e2e
+        run: |
+          # No --rm: the restart test restarts this container.
+          docker run -d --name "$E2E_CONTAINER" -p 5858:5858 --init \
+            --read-only --tmpfs /tmp --cap-drop ALL -v tldraw-e2e-data:/data tldraw-docker:ci
+          trap 'docker rm -f "$E2E_CONTAINER" >/dev/null 2>&1 || true' EXIT
+          for _ in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:5858/healthz >/dev/null && break
+            sleep 1
+          done
+          if ! pnpm test:e2e; then
+            docker logs "$E2E_CONTAINER"
+            exit 1
+          fi

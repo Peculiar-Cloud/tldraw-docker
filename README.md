@@ -172,3 +172,12 @@ pnpm test
 pnpm build
 docker build -t tldraw-docker:local .
 ```
+
+The end-to-end tests drive the installed Chrome against a running container, started the way it is deployed (read-only, no capabilities). `E2E_CONTAINER` lets the restart test restart it; CI runs the same tests against the image it builds.
+
+```sh
+docker run -d --name tldraw-e2e -p 127.0.0.1:5858:5858 --init \
+  --read-only --tmpfs /tmp --cap-drop ALL tldraw-docker:local
+E2E_CONTAINER=tldraw-e2e pnpm test:e2e
+docker rm -f tldraw-e2e
+```
