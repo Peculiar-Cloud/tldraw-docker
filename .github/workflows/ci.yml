@@ -74,15 +74,33 @@ jobs:
           ignore-unfixed: true
           exit-code: "1"
 
+      # Health alone once passed while every websocket upgrade got a 500, so
+      # the image must also accept one (101 Switching Protocols), the way the
+      # browser asks for it, read-only and without capabilities as deployed.
       - name: Smoke test
         run: |
-          docker run --rm -d --name tldraw-docker-smoke -p 5858:5858 tldraw-docker:ci
+          docker run --rm -d --name tldraw-docker-smoke -p 5858:5858 \
+            --read-only --tmpfs /tmp --cap-drop ALL tldraw-docker:ci
           trap 'docker rm -f tldraw-docker-smoke >/dev/null 2>&1 || true' EXIT
+          healthy=false
           for _ in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:5858/healthz; then
-              exit 0
+              healthy=true
+              break
             fi
             sleep 1
           done
-          docker logs tldraw-docker-smoke
-          exit 1
+          if [ "$healthy" != true ]; then
+            docker logs tldraw-docker-smoke
+            exit 1
+          fi
+          # curl times out holding the upgraded socket; only the status matters.
+          status="$(curl -s -o /dev/null -w '%{http_code}' --http1.1 --max-time 3 \
+            -H 'Connection: Upgrade' -H 'Upgrade: websocket' \
+            -H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' \
+            http://127.0.0.1:5858/api/connect/smoke-test || true)"
+          echo "websocket upgrade: $status"
+          if [ "$status" != 101 ]; then
+            docker logs tldraw-docker-smoke
+            exit 1
+          fi
