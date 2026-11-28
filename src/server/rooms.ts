@@ -1,20 +1,30 @@
-import { mkdir } from 'node:fs/promises'
+import { mkdir, rename } from 'node:fs/promises'
 import { join } from 'node:path'
-import { type RoomSnapshot, TLSocketRoom } from '@tldraw/sync-core'
+import { DatabaseSync } from 'node:sqlite'
+import {
+  NodeSqliteWrapper,
+  type RoomSnapshot,
+  SQLiteSyncStorage,
+  TLSocketRoom,
+} from '@tldraw/sync-core'
 import type { TLRecord } from 'tldraw'
 import type { RawData } from 'ws'
 import type { AppConfig } from './config.js'
-import { buildRoomPath, readJsonFile, safeStorageName, writeJsonFile } from './storage.js'
+import { buildLegacyRoomPath, buildRoomPath, readJsonFile, safeStorageName } from './storage.js'
 
-interface RoomState {
-  id: string
-  needsPersist: boolean
+interface OpenRoom {
+  db: DatabaseSync
   room: TLSocketRoom<TLRecord, void>
 }
 
+// One SQLite database per room under <DATA_DIR>/rooms, as in tldraw's own
+// server template. SQLiteSyncStorage commits every change as it arrives, so a
+// room has no unsaved state: closing it (its last session left) or stopping
+// the process loses nothing, and a client that reconnects gets the room back
+// from its database. rooms.test.ts covers the reconnect.
 export class RoomManager {
-  private readonly rooms = new Map<string, RoomState>()
-  private mutex = Promise.resolve<Error | null>(null)
+  private readonly rooms = new Map<string, OpenRoom>()
+  private queue: Promise<unknown> = Promise.resolve()
 
   constructor(private readonly config: AppConfig) {}
 
@@ -23,61 +33,51 @@ export class RoomManager {
     await mkdir(join(this.config.dataDir, 'assets'), { recursive: true })
   }
 
-  async makeOrLoadRoom(rawRoomId: string) {
-    const roomId = safeStorageName(rawRoomId)
+  // Serialized, so two sockets arriving together for a room that is not open
+  // yet share one TLSocketRoom (two would not see each other's changes).
+  makeOrLoadRoom(rawRoomId: string): Promise<TLSocketRoom<TLRecord, void>> {
+    return this.serialize(async () => {
+      const roomId = safeStorageName(rawRoomId)
+      const existing = this.rooms.get(roomId)
+      if (existing && !existing.room.isClosed()) {
+        return existing.room
+      }
 
-    this.mutex = this.mutex
-      .then(async () => {
-        const existingRoom = this.rooms.get(roomId)
-        if (existingRoom && !existingRoom.room.isClosed()) {
-          return null
+      const db = new DatabaseSync(buildRoomPath(this.config.dataDir, roomId))
+      try {
+        const sql = new NodeSqliteWrapper(db)
+        const legacyPath = buildLegacyRoomPath(this.config.dataDir, roomId)
+        const legacySnapshot = SQLiteSyncStorage.hasBeenInitialized(sql)
+          ? undefined
+          : await readJsonFile<RoomSnapshot>(legacyPath)
+        const storage = new SQLiteSyncStorage<TLRecord>({ sql, snapshot: legacySnapshot })
+        if (legacySnapshot) {
+          // The room is in its database now. Keep the old snapshot beside it,
+          // renamed so it is never read again.
+          await rename(legacyPath, `${legacyPath}.migrated`)
         }
 
-        const initialSnapshot = await readJsonFile<RoomSnapshot>(
-          buildRoomPath(this.config.dataDir, roomId)
-        )
-        const roomState: RoomState = {
-          id: roomId,
-          needsPersist: false,
-          room: new TLSocketRoom({
-            initialSnapshot,
-            onDataChange: () => {
-              roomState.needsPersist = true
-            },
-            onSessionRemoved: (room, args) => {
-              if (args.numSessionsRemaining === 0) {
-                room.close()
-              }
-            },
-          }),
-        }
-
-        this.rooms.set(roomId, roomState)
-        return null
-      })
-      .catch((error: Error) => error)
-
-    const error = await this.mutex
-    if (error) throw error
-
-    return this.rooms.get(roomId)?.room
+        const room = new TLSocketRoom<TLRecord, void>({
+          storage,
+          onSessionRemoved: (closingRoom, args) => {
+            if (args.numSessionsRemaining === 0) {
+              this.closeRoom(roomId, closingRoom)
+            }
+          },
+        })
+        this.rooms.set(roomId, { db, room })
+        return room
+      } catch (error) {
+        db.close()
+        throw error
+      }
+    })
   }
 
-  async flushDirtyRooms() {
-    const writes: Promise<void>[] = []
-
-    for (const roomState of this.rooms.values()) {
-      if (roomState.needsPersist) {
-        roomState.needsPersist = false
-        writes.push(this.persistRoom(roomState))
-      }
-
-      if (roomState.room.isClosed()) {
-        this.rooms.delete(roomState.id)
-      }
+  closeAll() {
+    for (const [roomId, { room }] of this.rooms) {
+      this.closeRoom(roomId, room)
     }
-
-    await Promise.all(writes)
   }
 
   collectMessages(socket: { on(event: 'message', listener: (message: RawData) => void): void }) {
@@ -87,10 +87,18 @@ export class RoomManager {
     return { messages, listener }
   }
 
-  private persistRoom(roomState: RoomState) {
-    return writeJsonFile(
-      buildRoomPath(this.config.dataDir, roomState.id),
-      roomState.room.getCurrentSnapshot()
-    )
+  private closeRoom(roomId: string, room: TLSocketRoom<TLRecord, void>) {
+    const open = this.rooms.get(roomId)
+    if (!open || open.room !== room) return
+
+    room.close()
+    open.db.close()
+    this.rooms.delete(roomId)
+  }
+
+  private serialize<T>(task: () => Promise<T>): Promise<T> {
+    const result = this.queue.then(task)
+    this.queue = result.catch(() => undefined)
+    return result
   }
 }

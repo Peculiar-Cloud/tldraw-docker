@@ -1,5 +1,6 @@
+import { randomUUID } from 'node:crypto'
 import { createWriteStream } from 'node:fs'
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { link, mkdir, readFile, rm } from 'node:fs/promises'
 import { dirname, join, normalize, resolve } from 'node:path'
 import { Transform, type TransformCallback } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
@@ -32,20 +33,28 @@ export function safeJoin(baseDir: string, unsafeName: string) {
   return target
 }
 
+// A missing file is the only error that means "no data": an unreadable or
+// corrupt file must stop the caller, because treating it as empty lets the
+// next write replace whatever was left in it.
 export async function readJsonFile<T>(path: string): Promise<T | undefined> {
+  let data: string
   try {
-    const data = await readFile(path, 'utf8')
+    data = await readFile(path, 'utf8')
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined
+    throw error
+  }
+
+  try {
     return JSON.parse(data) as T
-  } catch {
-    return undefined
+  } catch (error) {
+    throw new Error(`${path} is not valid JSON`, { cause: error })
   }
 }
 
-export async function writeJsonFile(path: string, value: unknown) {
-  await mkdir(dirname(path), { recursive: true })
-  await writeFile(path, JSON.stringify(value), 'utf8')
-}
-
+// Writes to a temporary file and links it into place, so a crash or a
+// rejected upload never leaves a partial file under the final name, and an
+// existing file is never replaced (link fails with EEXIST).
 export async function writeLimitedStream(
   path: string,
   stream: NodeJS.ReadableStream,
@@ -65,15 +74,22 @@ export async function writeLimitedStream(
     },
   })
 
+  const temporaryPath = `${path}.${randomUUID()}.partial`
   try {
-    await pipeline(stream, limiter, createWriteStream(path, { flags: 'wx' }))
-  } catch (error) {
-    await rm(path, { force: true })
-    throw error
+    await pipeline(stream, limiter, createWriteStream(temporaryPath, { flags: 'wx', flush: true }))
+    await link(temporaryPath, path)
+  } finally {
+    await rm(temporaryPath, { force: true })
   }
 }
 
 export function buildRoomPath(dataDir: string, roomId: string) {
+  return safeJoin(join(dataDir, 'rooms'), `${roomId}.db`)
+}
+
+// Rooms were JSON snapshots before they moved to SQLite; RoomManager imports
+// one the first time its room opens.
+export function buildLegacyRoomPath(dataDir: string, roomId: string) {
   return safeJoin(join(dataDir, 'rooms'), `${roomId}.json`)
 }
 
