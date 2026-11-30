@@ -5,7 +5,7 @@
   "description": "Rootless-friendly, non-root Docker image for a self-hosted tldraw collaboration server.",
   "type": "module",
   "license": "MIT",
-  "packageManager": "pnpm@12.22.0",
+  "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=24.22.3"
   },
@@ -55,7 +55,7 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.14.0",
     "husky": "9.1.7",
-    "lint-staged": "17.6.1",
+    "lint-staged": "17.6.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.73.0",
