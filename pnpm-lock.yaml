@@ -195,14 +195,14 @@ importers:
         specifier: ^11.3.7
         version: 11.3.7
       '@tldraw/assets':
-        specifier: 5.6.2
-        version: 5.6.2
+        specifier: 5.7.0
+        version: 5.7.0
       '@tldraw/sync':
-        specifier: 5.6.2
-        version: 5.6.2(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 5.7.0
+        version: 5.7.0(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tldraw/sync-core':
-        specifier: 5.6.2
-        version: 5.6.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 5.7.0
+        version: 5.7.0
       fastify:
         specifier: ^5.12.8
         version: 5.12.8
@@ -213,8 +213,8 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
       tldraw:
-        specifier: 5.6.2
-        version: 5.6.2(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 5.7.0
+        version: 5.7.0(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       unfurl.js:
         specifier: ^6.4.0
         version: 6.4.0(supports-color@10.2.2)
@@ -1718,65 +1718,57 @@ packages:
   '@tiptap/starter-kit@3.35.0':
     resolution: {integrity: sha512-8+RCgXBlI6rqARCr5RP9Jn73CxNFIuGyh3u2nxcs87QN15xzCKzZWlIBDE4fb9Y2ieWX06QZ9Lx34YjbzwoGLQ==}
 
-  '@tldraw/assets@5.6.2':
-    resolution: {integrity: sha512-7mhdZLfeJCEEWHfc0j4S4sQK3YeXEbTftjs9lrf9AX3AtysiOm6IgztsWOiO47njn7xfNoV11/0IWM35AfHdCA==}
+  '@tldraw/assets@5.7.0':
+    resolution: {integrity: sha512-XGi+rrP4zEtLb2aelhdLO4UuGs7nY590KabHJ3NIKM5Byw5FfU6NYhfjtzzSaCiQiLsV6Mn2nYMt2xu0Lp0EFQ==}
     engines: {node: '>=22.12.0'}
 
-  '@tldraw/driver@5.6.2':
-    resolution: {integrity: sha512-HO6soLiN5IC9GleN2ogSYGbmW+lastjU6iZjpAAi8rrsfhOrWa05xQhoITjlbGANsMYst6BcMej9lRDDLUmAoQ==}
+  '@tldraw/driver@5.7.0':
+    resolution: {integrity: sha512-sfyWYzYBKxvlXPhl3nGGiUyiUsEru6Qw36R/rrW+wCzSP5FKBBpQrKc99jGMOCBVK72L7NZUw6DDYv5IhqnTWA==}
     engines: {node: '>=22.12.0'}
 
-  '@tldraw/editor@5.6.2':
-    resolution: {integrity: sha512-xHJNcdLqe/UBz8GsltDAdUZMeC+meAkdKXjmu78xGAeseKmff39DfMZvG5PHj14/9W3FZfWjQtaeJfGHZJ7aiA==}
-    engines: {node: '>=22.12.0'}
-    peerDependencies:
-      react: ^18.2.0 || ^19.2.1
-      react-dom: ^18.2.0 || ^19.2.1
-
-  '@tldraw/state-react@5.6.2':
-    resolution: {integrity: sha512-Ew4XyOQh0jCLdU8mWiD8S4bpvcS0HnY/3+DirRlVxZ88WjBnQK+VY/MaLJ/xXUJt3fzJ9GMsj/7DGtqfMS9WiQ==}
+  '@tldraw/editor@5.7.0':
+    resolution: {integrity: sha512-mNy0mUo1iYU1GbFkuRGE5FZ/+CJ4bqBlWTIHtX1TTKa5kLbBQ8QT2vq9JvcjbnZdkHXHHmSNxQc9vvOaDVdg4g==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       react: ^18.2.0 || ^19.2.1
       react-dom: ^18.2.0 || ^19.2.1
 
-  '@tldraw/state@5.6.2':
-    resolution: {integrity: sha512-3IbmsWNiEhx78kirfEkZnGGesDJR08pJOkq26rATWDHrZBtI3R0L7iAKnTMhzcI4YFIFG0NeHUc92FU2wS21sg==}
-    engines: {node: '>=22.12.0'}
-
-  '@tldraw/store@5.6.2':
-    resolution: {integrity: sha512-NKn41ShOUhIVLmaUYq5aieZ611dJUZ/VJB6qxsG049AZvHEqctjon4glTEdxF/T/BpdAy1K5mdVNNuKc+qPlhw==}
-    engines: {node: '>=22.12.0'}
-    peerDependencies:
-      react: ^18.2.0 || ^19.2.1
-
-  '@tldraw/sync-core@5.6.2':
-    resolution: {integrity: sha512-u4B+uEy0xC1qp1yX7Mhr7ltaNqyfFqSIGUNNPxf3Hf6//2KuK21VV580mUGgTsxH3FcHQdBIEzmkqAX1kxniLg==}
+  '@tldraw/state-react@5.7.0':
+    resolution: {integrity: sha512-tEsL0gYRv6gjjHFz5j5p3DI9QT0PcZ2++uth8aN3MPFS/pTa+7xA86W408N9w4XkSrCHmUa/m7OhRo9HyumWqg==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       react: ^18.2.0 || ^19.2.1
       react-dom: ^18.2.0 || ^19.2.1
 
-  '@tldraw/sync@5.6.2':
-    resolution: {integrity: sha512-9cSoEg0H9GS7v0RfwcVGQlGYLh/yK/usYHoFQCCNvwPzJQwQ+Ug2x8MXCgcdXwhyvBrKOV1W5nk+5Rvuc1NkpQ==}
+  '@tldraw/state@5.7.0':
+    resolution: {integrity: sha512-0Pg8WAF96xqW4kCdjHBKRQuip5V3uzrWNCqLH4RVt5LVCMXRGtcTgsY6qFceBjNRaCJyJ2AORw0/GTxIHH8Mnw==}
+    engines: {node: '>=22.12.0'}
+
+  '@tldraw/store@5.7.0':
+    resolution: {integrity: sha512-uwQXTmMob5u+BY5aM0tLNbbQ6XEfkd6AJQz5HVHpmAIKul4hGoEJs9bsvlfHtAESQjykyCQj18VMScEE/OtUwQ==}
+    engines: {node: '>=22.12.0'}
+
+  '@tldraw/sync-core@5.7.0':
+    resolution: {integrity: sha512-Xf5pUmrsGfLwQmkvVuExGBVxJ66PDLxLGkUAespBAKc5yVBOZ27vSAKYpKE+nxwnMecvrEzhqRLRq6qekOA3Hg==}
+    engines: {node: '>=22.12.0'}
+
+  '@tldraw/sync@5.7.0':
+    resolution: {integrity: sha512-82Z4olc/Km/IRYdO2HugdHi0R9udmTU1vYY9N+Xmbt1FKAZozIaqdnks6kW4pi7waS4t+1goyZFs9S7nWLKtMQ==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       react: ^18.2.0 || ^19.2.1
       react-dom: ^18.2.0 || ^19.2.1
 
-  '@tldraw/tlschema@5.6.2':
-    resolution: {integrity: sha512-6e2lH37w3Hf9dvrPV4nBWBGrIEkYhVOS2oa4V3TM3hPSUcLVdn1Y1ghR/NUJfmnKbVxi39drECWDRVHUKVN3Pw==}
-    engines: {node: '>=22.12.0'}
-    peerDependencies:
-      react: ^18.2.0 || ^19.2.1
-      react-dom: ^18.2.0 || ^19.2.1
-
-  '@tldraw/utils@5.6.2':
-    resolution: {integrity: sha512-dkDlfAx2YCxiSs434G7VUrM1XXLKhzRuwUps58QrsprqeFINv9WBu5PlQmmY82o1ZXIKVaWMhP9Xiey6lI+KHQ==}
+  '@tldraw/tlschema@5.7.0':
+    resolution: {integrity: sha512-NLjlhBNDOpq7Hoj481uGnwCGMT37dLLMmRGQ0YQyjPPTodDS+AZIcgoBe24rXd1RNyKQgVnXgt8f0oK9ZbR6cA==}
     engines: {node: '>=22.12.0'}
 
-  '@tldraw/validate@5.6.2':
-    resolution: {integrity: sha512-q4c3m50Og6nRdo1IQqToYmNdPmFCUsLnNKR2x+cpFxrh0nZ4CVoFeij+2+vOWna5OcK7LPle4/eC6MjzX47EAA==}
+  '@tldraw/utils@5.7.0':
+    resolution: {integrity: sha512-AO2s47k+CWtAiYlw/3Dt4sJCrAf4LilzBVeYSoDXc5z6NW+7E0uG34CxHDEWGkD46GKuchHxEvnmZQbCWeEPTg==}
+    engines: {node: '>=22.12.0'}
+
+  '@tldraw/validate@5.7.0':
+    resolution: {integrity: sha512-EwKSnO+Fqm/B6C4Ke9iEulwN3W7L9tN+ERA4eo8Q6DEfy4NGfW5sVdPbcu9iPBBvIjnd1whtyJgnGHCA1FVqkA==}
     engines: {node: '>=22.12.0'}
 
   '@tybys/wasm-util@0.10.5':
@@ -2852,8 +2844,8 @@ packages:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
 
-  tldraw@5.6.2:
-    resolution: {integrity: sha512-0o/Qu2eyUPePsOX3DEaUcvutrlqcuAVSxU3MpIv+E+I0/OR+mEnUvseqgA6496lyv7h7Qs2RkgVvefoYfDWoqA==}
+  tldraw@5.7.0:
+    resolution: {integrity: sha512-BjqYkbW0VQjmkDSVF7JDwruEg7Z089lomTh3o7/PEa+3LgY629qm94g9/tNFoH2NgJkzf/89LrNSqGK6jPjKvw==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       react: ^18.2.0 || ^19.2.1
@@ -4531,14 +4523,14 @@ snapshots:
       '@tiptap/extensions': 3.35.0(@tiptap/core@3.35.0(@tiptap/pm@3.35.0))(@tiptap/pm@3.35.0)
       '@tiptap/pm': 3.35.0
 
-  '@tldraw/assets@5.6.2':
+  '@tldraw/assets@5.7.0':
     dependencies:
-      '@tldraw/utils': 5.6.2
+      '@tldraw/utils': 5.7.0
 
-  '@tldraw/driver@5.6.2(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tldraw/driver@5.7.0(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@tldraw/editor': 5.6.2(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tldraw/utils': 5.6.2
+      '@tldraw/editor': 5.7.0(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tldraw/utils': 5.7.0
     transitivePeerDependencies:
       - '@floating-ui/dom'
       - '@types/react'
@@ -4546,17 +4538,17 @@ snapshots:
       - react
       - react-dom
 
-  '@tldraw/editor@5.6.2(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tldraw/editor@5.7.0(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@tiptap/core': 3.35.0(@tiptap/pm@3.35.0)
       '@tiptap/pm': 3.35.0
       '@tiptap/react': 3.35.0(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.0(@tiptap/pm@3.35.0))(@tiptap/pm@3.35.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tldraw/state': 5.6.2
-      '@tldraw/state-react': 5.6.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tldraw/store': 5.6.2(react@19.3.1)
-      '@tldraw/tlschema': 5.6.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tldraw/utils': 5.6.2
-      '@tldraw/validate': 5.6.2
+      '@tldraw/state': 5.7.0
+      '@tldraw/state-react': 5.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tldraw/store': 5.7.0
+      '@tldraw/tlschema': 5.7.0
+      '@tldraw/utils': 5.7.0
+      '@tldraw/validate': 5.7.0
       classnames: 2.5.1
       eventemitter3: 4.0.7
       idb: 7.1.1
@@ -4569,47 +4561,44 @@ snapshots:
       - '@types/react'
       - '@types/react-dom'
 
-  '@tldraw/state-react@5.6.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tldraw/state-react@5.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@tldraw/state': 5.6.2
-      '@tldraw/utils': 5.6.2
+      '@tldraw/state': 5.7.0
+      '@tldraw/utils': 5.7.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@tldraw/state@5.6.2':
+  '@tldraw/state@5.7.0':
     dependencies:
-      '@tldraw/utils': 5.6.2
+      '@tldraw/utils': 5.7.0
 
-  '@tldraw/store@5.6.2(react@19.3.1)':
+  '@tldraw/store@5.7.0':
     dependencies:
-      '@tldraw/state': 5.6.2
-      '@tldraw/utils': 5.6.2
-      react: 19.3.1
+      '@tldraw/state': 5.7.0
+      '@tldraw/utils': 5.7.0
 
-  '@tldraw/sync-core@5.6.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tldraw/sync-core@5.7.0':
     dependencies:
-      '@tldraw/state': 5.6.2
-      '@tldraw/store': 5.6.2(react@19.3.1)
-      '@tldraw/tlschema': 5.6.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tldraw/utils': 5.6.2
+      '@tldraw/state': 5.7.0
+      '@tldraw/store': 5.7.0
+      '@tldraw/tlschema': 5.7.0
+      '@tldraw/utils': 5.7.0
       nanoevents: 7.0.1
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
       ws: 8.23.0
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@tldraw/sync@5.6.2(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tldraw/sync@5.7.0(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@tldraw/state': 5.6.2
-      '@tldraw/state-react': 5.6.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tldraw/sync-core': 5.6.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tldraw/utils': 5.6.2
+      '@tldraw/state': 5.7.0
+      '@tldraw/state-react': 5.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tldraw/sync-core': 5.7.0
+      '@tldraw/utils': 5.7.0
       nanoevents: 7.0.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      tldraw: 5.6.2(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      tldraw: 5.7.0(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       ws: 8.23.0
     transitivePeerDependencies:
       - '@floating-ui/dom'
@@ -4618,25 +4607,23 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@tldraw/tlschema@5.6.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tldraw/tlschema@5.7.0':
     dependencies:
-      '@tldraw/state': 5.6.2
-      '@tldraw/store': 5.6.2(react@19.3.1)
-      '@tldraw/utils': 5.6.2
-      '@tldraw/validate': 5.6.2
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
+      '@tldraw/state': 5.7.0
+      '@tldraw/store': 5.7.0
+      '@tldraw/utils': 5.7.0
+      '@tldraw/validate': 5.7.0
 
-  '@tldraw/utils@5.6.2':
+  '@tldraw/utils@5.7.0':
     dependencies:
       lodash.isequal: 4.5.0
       lodash.isequalwith: 4.4.0
       lodash.throttle: 4.1.1
       lodash.uniq: 4.5.0
 
-  '@tldraw/validate@5.6.2':
+  '@tldraw/validate@5.7.0':
     dependencies:
-      '@tldraw/utils': 5.6.2
+      '@tldraw/utils': 5.7.0
 
   '@tybys/wasm-util@0.10.5':
     dependencies:
@@ -5761,7 +5748,7 @@ snapshots:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
 
-  tldraw@5.6.2(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  tldraw@5.7.0(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@tiptap/core': 3.35.0(@tiptap/pm@3.35.0)
       '@tiptap/extension-code': 3.35.0(@tiptap/core@3.35.0(@tiptap/pm@3.35.0))
@@ -5771,11 +5758,11 @@ snapshots:
       '@tiptap/pm': 3.35.0
       '@tiptap/react': 3.35.0(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.0(@tiptap/pm@3.35.0))(@tiptap/pm@3.35.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tiptap/starter-kit': 3.35.0
-      '@tldraw/driver': 5.6.2(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tldraw/editor': 5.6.2(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tldraw/state': 5.6.2
-      '@tldraw/store': 5.6.2(react@19.3.1)
-      '@tldraw/tlschema': 5.6.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tldraw/driver': 5.7.0(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tldraw/editor': 5.7.0(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tldraw/state': 5.7.0
+      '@tldraw/store': 5.7.0
+      '@tldraw/tlschema': 5.7.0
       classnames: 2.5.1
       idb: 7.1.1
       lz-string: 1.5.0
