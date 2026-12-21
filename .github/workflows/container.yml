@@ -6,8 +6,6 @@ on:
       - main
     tags:
       - "v*.*.*"
-  schedule:
-    - cron: "24 5 * * 1"
   workflow_dispatch:
 
 permissions:
