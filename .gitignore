@@ -13,3 +13,6 @@ playwright-report/
 # .claude/worktrees/. Each is a full second checkout.
 .worktrees/
 .claude/worktrees/
+
+# local development state
+.state/

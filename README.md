@@ -174,6 +174,14 @@ pnpm build
 docker build -t tldraw-docker:local .
 ```
 
+To build and run the image from source with Compose, select `compose.local.yaml`, which replaces the published image with a local build and reads runtime settings from `.env`:
+
+```sh
+cp .env.example .env
+export COMPOSE_FILE=compose.local.yaml
+docker compose up -d --build
+```
+
 The end-to-end tests drive the installed Chrome against a running container, started the way it is deployed (read-only, no capabilities). `E2E_CONTAINER` lets the restart test restart it; CI runs the same tests against the image it builds.
 
 ```sh
