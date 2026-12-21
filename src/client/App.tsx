@@ -77,6 +77,12 @@ export function App() {
       })
   }, [])
 
+  useEffect(() => {
+    if (config) {
+      document.title = config.appName
+    }
+  }, [config])
+
   const roomUrl = useMemo(() => {
     return `${getWsOrigin()}/api/connect/${encodeURIComponent(roomId)}`
   }, [roomId])
