@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.29@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
-ARG NODE_VERSION=26.5.0
+ARG NODE_VERSION=26
 
 # The application and its production dependencies are architecture-independent
 # JavaScript. Run install/build steps natively instead of emulating Node with QEMU.
@@ -9,7 +9,7 @@ WORKDIR /app
 ENV PNPM_HOME=/pnpm
 ENV PATH="${PNPM_HOME}:${PATH}"
 # The pnpm version is package.json's packageManager, which Renovate updates, so
-# the image and CI (corepack) always run the same pnpm.
+# the image and CI always run the same pnpm.
 COPY package.json ./
 RUN npm install --global "pnpm@$(node -p "require('./package.json').packageManager.replace(/^pnpm@/, '').split('+')[0]")"
 
