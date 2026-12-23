@@ -85,14 +85,15 @@ manifests referenced by active tags.
 
 ## Configuration
 
-| Variable             | Default    | Description                                                                                        |
-| -------------------- | ---------- | -------------------------------------------------------------------------------------------------- |
-| `PORT`               | `5858`     | HTTP and websocket port.                                                                           |
-| `DATA_DIR`           | `/data`    | Directory for rooms and uploaded assets.                                                           |
-| `TRUSTED_ORIGINS`    | `*`        | Comma-separated allowed browser origins. Use your HTTPS origin in production.                      |
-| `TLDRAW_LICENSE_KEY` | empty      | Public tldraw SDK license key passed to the browser at runtime.                                    |
-| `ENABLE_UNFURL`      | `false`    | Enables server-side bookmark metadata fetching. Keep disabled unless you understand SSRF exposure. |
-| `MAX_UPLOAD_BYTES`   | `52428800` | Maximum upload size in bytes.                                                                      |
+| Variable             | Default         | Description                                                                                        |
+| -------------------- | --------------- | -------------------------------------------------------------------------------------------------- |
+| `APP_NAME`           | `TLDraw Docker` | Name shown in the top bar and page title.                                                          |
+| `PORT`               | `5858`          | HTTP and websocket port.                                                                           |
+| `DATA_DIR`           | `/data`         | Directory for rooms and uploaded assets.                                                           |
+| `TRUSTED_ORIGINS`    | `*`             | Comma-separated allowed browser origins. Use your HTTPS origin in production.                      |
+| `TLDRAW_LICENSE_KEY` | empty           | Public tldraw SDK license key passed to the browser at runtime.                                    |
+| `ENABLE_UNFURL`      | `false`         | Enables server-side bookmark metadata fetching. Keep disabled unless you understand SSRF exposure. |
+| `MAX_UPLOAD_BYTES`   | `52428800`      | Maximum upload size in bytes.                                                                      |
 
 ## tldraw License
 
@@ -171,6 +172,14 @@ pnpm typecheck
 pnpm test
 pnpm build
 docker build -t tldraw-docker:local .
+```
+
+To build and run the image from source with Compose, select `compose.local.yaml`, which replaces the published image with a local build and reads runtime settings from `.env`:
+
+```sh
+cp .env.example .env
+export COMPOSE_FILE=compose.local.yaml
+docker compose up -d --build
 ```
 
 The end-to-end tests drive the installed Chrome against a running container, started the way it is deployed (read-only, no capabilities). `E2E_CONTAINER` lets the restart test restart it; CI runs the same tests against the image it builds.

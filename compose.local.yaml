@@ -1,0 +1,24 @@
+services:
+  tldraw:
+    build: .
+    image: tldraw-docker:local
+    init: true
+    restart: unless-stopped
+    ports:
+      - "5858:5858"
+    environment:
+      - APP_NAME
+      - PORT
+      - DATA_DIR
+      - TRUSTED_ORIGINS
+      - ENABLE_UNFURL
+      # TLDRAW_LICENSE_KEY: "tldraw-..."
+    volumes:
+      - ./.state/tldraw-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

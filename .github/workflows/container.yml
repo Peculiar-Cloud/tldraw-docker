@@ -6,8 +6,6 @@ on:
       - main
     tags:
       - "v*.*.*"
-  schedule:
-    - cron: "24 5 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -19,7 +17,6 @@ permissions:
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
   REGISTRY: ghcr.io
-  IMAGE_NAME: peculiar-cloud/tldraw-docker
 
 jobs:
   publish:
@@ -46,6 +43,10 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Set image name
+        id: image
+        run: echo "name=${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
       - name: Read tldraw SDK version
         id: sdk
         run: |
@@ -58,7 +59,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
-          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          images: ${{ env.REGISTRY }}/${{ steps.image.outputs.name }}
           labels: |
             org.opencontainers.image.title=TLDraw Docker
             org.opencontainers.image.description=Rootless-friendly, non-root Docker image for a self-hosted tldraw collaboration server.
@@ -95,7 +96,7 @@ jobs:
       - name: Scan published image
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          image-ref: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}@${{ steps.build.outputs.digest }}
+          image-ref: ${{ env.REGISTRY }}/${{ steps.image.outputs.name }}@${{ steps.build.outputs.digest }}
           format: table
           severity: CRITICAL
           ignore-unfixed: true
@@ -104,6 +105,6 @@ jobs:
       - name: Generate GitHub provenance attestation
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-name: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          subject-name: ${{ env.REGISTRY }}/${{ steps.image.outputs.name }}
           subject-digest: ${{ steps.build.outputs.digest }}
           push-to-registry: false
